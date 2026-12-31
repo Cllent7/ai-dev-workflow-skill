@@ -1,19 +1,21 @@
-# AI 协作开发指南 · Guide AI Development
+# AI 协作开发工作流 · AI Dev Workflow Skill
 
-给独立开发者和小团队的中文 Agent Skill。用一份当前任务记录，让策划、实现和审查窗口对齐版本，保护已经验收的功能。
+**v1.2** · 给独立开发者和小团队的中文 Agent Skill。用一份当前任务记录，让策划、实现和审查窗口对齐版本，保护已经验收的功能。
 
 **先试一次只读接管。** 不用先改工程、配置 Obsidian 或启动多个 Agent。你可以用它做一款游戏、接手旧软件，也可以只审查一处改动。
 
-[下载完整仓库](https://github.com/Cllent7/guide-ai-development-v1.2/archive/refs/heads/main.zip) · [Skill 入口](guide-ai-development/SKILL.md) · [工作流手册](guide-ai-development/references/workflow.md) · [窗口提示词](guide-ai-development/references/windows.md) · [可选归档](#个人知识库)
+[下载完整仓库](https://github.com/Cllent7/ai-dev-workflow-skill/archive/refs/heads/main.zip) · [Skill 入口](guide-ai-development/SKILL.md) · [工作流手册](guide-ai-development/references/workflow.md) · [窗口提示词](guide-ai-development/references/windows.md) · [可选归档](#个人知识库)
 
 ## 复制给 Agent
 
 ### 第一次使用
 
+仓库名为 `ai-dev-workflow-skill`，安装和调用时使用内部 Skill 名 `guide-ai-development`。
+
 在目标项目的窗口里发送下面这段话。需要 Agent 具备联网及本地读取能力。
 
 ```text
-从 https://github.com/Cllent7/guide-ai-development-v1.2 下载到独立临时目录，记录实际提交版本。
+从 https://github.com/Cllent7/ai-dev-workflow-skill 下载到独立临时目录，记录实际提交版本。
 检查 guide-ai-development/SKILL.md 和相关资源，按其中的只读接管流程检查我当前打开的项目。
 区分工具包目录与项目目录。不要安装、运行下载的脚本、修改项目或连接私人知识库。
 请说明正式入口、版本、已认可的行为、当前任务、冲突与下一步。查不到的标为未知。
@@ -24,7 +26,7 @@
 ### 长期使用
 
 ```text
-请检查 https://github.com/Cllent7/guide-ai-development-v1.2 中的 guide-ai-development 子目录。
+请检查 https://github.com/Cllent7/ai-dev-workflow-skill 中的 guide-ai-development 子目录。
 确认文件与用途后，把整个子目录作为用户级 Skill 安装到当前客户端支持的位置。
 如果已有同名版本，先显示版本和差异，不要覆盖。不要改业务代码、全局 AGENTS.md 或启用云端归档。
 最后告诉我实际安装位置、来源提交和如何验证可用。
