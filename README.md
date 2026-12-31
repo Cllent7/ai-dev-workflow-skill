@@ -1,10 +1,14 @@
 # AI 协作开发工作流 · AI Dev Workflow Skill
 
-**v1.3** · 给独立开发者和小团队的中文 Agent Skill。用一份当前任务记录，让策划、实现和审查窗口对齐版本，保护已经验收的功能。
+**v1.4** · 给独立开发者和小团队的中文 Agent Skill。用一份当前任务记录，让策划、实现和审查窗口对齐版本，保护已经验收的功能。
 
 **先试一次只读接管。** 不用先改工程、配置 Obsidian 或启动多个 Agent。你可以用它做一款游戏、接手旧软件，也可以只审查一处改动。
 
 [下载完整仓库](https://github.com/Cllent7/ai-dev-workflow-skill/archive/refs/heads/main.zip) · [Skill 入口](guide-ai-development/SKILL.md) · [工作流手册](guide-ai-development/references/workflow.md) · [窗口提示词](guide-ai-development/references/windows.md) · [可选归档](#个人知识库)
+
+## 不知道选哪套？从这里开始
+
+将 [通用启动指南](START.md) 交给 Agent，发送「按照这个文件启动我的开发工作流」。Agent 先了解你的项目和目的，推荐模式，确认后再按需取用。默认不预设项目、不绑定笔记库。网站可直接引用 [启动指南 Markdown](https://raw.githubusercontent.com/Cllent7/ai-dev-workflow-skill/main/START.md)。
 
 ## 按场景复制提示词
 
@@ -68,12 +72,12 @@ $guide-ai-development 只读检查当前项目。告诉我从哪个版本继续�
 
 一次性问答无需建档。项目已有等价记录时沿用原件。若只需一页，选 [轻量单页](guide-ai-development/assets/project/轻量单页.md)。多人协作或跨阶段时再按需拆成 [当前状态](guide-ai-development/assets/project/STATUS.md)、[验收基线](guide-ai-development/assets/project/BASELINE.md) 和 [执行单](guide-ai-development/assets/project/TASK.md)。
 
-### 示例：第七轮改动画，保住第六轮的声音
+### 示例：只改显示，不改数据
 
-1. 策划窗口记录 R6 的声音和触发时机已认可。R7 只借鉴第一版的动画节奏，锁住音频，保留可恢复版本。
-2. 执行窗口核对当前任务修订号，单独制作候选，输出同一输入下的新旧录屏。
-3. 审查窗口除了检查音频文件，还要确认动画事件有没有提前触发、重复播放或改回旧引用。
-4. 只通过了动画就只更新动画一行。推广、合并和发布分别确认。
+1. 策划窗口记录当前版本已经验收的计算规则，限定本轮只调整结果排版。
+2. 执行窗口在独立候选中调整显示，保留相同输入下的新旧结果。
+3. 审查窗口同时核对原始数值、舍入方式和边界输入，避免界面调整改变了计算。
+4. 只更新已获认可的部分。推广、合并和发布分别确认。
 
 ## 个人知识库
 
