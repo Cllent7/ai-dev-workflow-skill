@@ -8,5 +8,6 @@
   "indexFiles": [],
   "allowedProjects": [],
   "requirePrivate": true,
-  "decisionsDir": ""
+  "decisionsDir": "",
+  "projectFolders": {}
 }

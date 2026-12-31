@@ -1,8 +1,39 @@
 {
-  "task": "REPLACE",
+  "schema": 1,
+  "projectId": "REPLACE_WITH_UUID",
+  "status": "docs/STATUS.md",
+  "controlRoot": "D:/replace/official",
+  "controlBranch": "main",
+  "controlHead": "REPLACE_WITH_FULL_OFFICIAL_COMMIT",
+  "baseline": "BL-006",
+  "task": "T07-r2",
   "root": "D:/replace/approved-worktree",
   "branch": "feature/T07",
   "base": "REPLACE_WITH_FULL_COMMIT",
-  "allow": ["src/view", "tests/view"],
-  "lock": ["src/view/approved", "assets/audio"]
+  "allow": [
+    "src/view",
+    "tests/view"
+  ],
+  "lock": [
+    "docs/STATUS.md",
+    "docs/BASELINE.md",
+    "docs/TASK.md",
+    "AGENTS.md",
+    "src/view/approved",
+    "assets/audio"
+  ],
+  "assignments": [
+    {
+      "owner": "view",
+      "write": [
+        "src/view",
+        "tests/view"
+      ]
+    },
+    {
+      "owner": "review",
+      "write": []
+    }
+  ],
+  "owner": "view"
 }
