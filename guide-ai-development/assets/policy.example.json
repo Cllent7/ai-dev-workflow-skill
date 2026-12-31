@@ -1,0 +1,8 @@
+{
+  "task": "REPLACE",
+  "root": "D:/replace/approved-worktree",
+  "branch": "feature/T07",
+  "base": "REPLACE_WITH_FULL_COMMIT",
+  "allow": ["src/view", "tests/view"],
+  "lock": ["src/view/approved", "assets/audio"]
+}

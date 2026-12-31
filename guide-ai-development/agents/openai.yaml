@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 协作开发"
+  short_description: "按任务风险组织策划、版本保护、跨窗口交接、代码审查与知识归档"
+  default_prompt: "使用 $guide-ai-development 只读接管当前项目，核对正式版本、已验收行为和下一步。"

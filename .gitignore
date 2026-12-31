@@ -1,0 +1,12 @@
+# Keep personal settings and working data out of the distribution
+.env
+.env.*
+*.local.json
+archive.json
+archive.private.json
+policy.json
+.private/
+.obsidian/
+.DS_Store
+Thumbs.db
+node_modules/
