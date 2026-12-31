@@ -1,10 +1,23 @@
 # AI 协作开发工作流 · AI Dev Workflow Skill
 
-**v1.2** · 给独立开发者和小团队的中文 Agent Skill。用一份当前任务记录，让策划、实现和审查窗口对齐版本，保护已经验收的功能。
+**v1.3** · 给独立开发者和小团队的中文 Agent Skill。用一份当前任务记录，让策划、实现和审查窗口对齐版本，保护已经验收的功能。
 
 **先试一次只读接管。** 不用先改工程、配置 Obsidian 或启动多个 Agent。你可以用它做一款游戏、接手旧软件，也可以只审查一处改动。
 
 [下载完整仓库](https://github.com/Cllent7/ai-dev-workflow-skill/archive/refs/heads/main.zip) · [Skill 入口](guide-ai-development/SKILL.md) · [工作流手册](guide-ai-development/references/workflow.md) · [窗口提示词](guide-ai-development/references/windows.md) · [可选归档](#个人知识库)
+
+## 按场景复制提示词
+
+[打开全部 10 组提示词](guide-ai-development/references/windows.md) · [网站可读取的 Markdown 原文](https://raw.githubusercontent.com/Cllent7/ai-dev-workflow-skill/main/guide-ai-development/references/windows.md)
+
+| 你现在需要做什么 | 选择 |
+|---|---|
+| 第一次试用、长期安装 | 01、02 |
+| 从零策划、接手老项目、换 Agent | 03 至 05 |
+| 分配任务、执行、独立审查、部分验收 | 06 至 09 |
+| 项目归档、技术复盘 | 10 |
+
+网站只需展示上面的公开 Markdown。个人配置和专用提示词请单独保存。原文地址跟随 main 更新，固定版本时把 main 换成已核验的提交号。
 
 ## 复制给 Agent
 
@@ -71,6 +84,12 @@ $guide-ai-development 只读检查当前项目。告诉我从哪个版本继续�
 | 私有归档 | 自己的配置、已授权的连接与允许目录 | 仅指定阶段或明确归档时 |
 
 **公开仓库里只放通用规则和空白模板。** 每个人把 [配置示例](guide-ai-development/assets/archive.example.json) 复制到仓库外自己的私有位置，填写自己的目标与范围。不要把真实配置、凭据、客户资料或私人笔记提交到本仓库。无需 Fork 或改动公共 Skill。
+
+### 换 Agent 时需要重新连接吗？
+
+普通开发只要能访问业务项目和协作规则。新 Agent 要归档时，检查它是否已经拥有目标私有仓库的读写权限。已有权限就指定配置位置。没有权限可先生成 Markdown，让原来的 Agent 归档。想让新 Agent 直接写入时再单独授权，无需连接 Obsidian 客户端。
+
+仅处理归档任务时，优先用你明确指定的配置，其次用个人规则记录的位置，最后尝试用户目录下的 `.config/guide-ai-development/archive.json`。新设备不一定有这份文件。找不到就只出草稿。配置文件本身不授予权限。详见 [位置与权限说明](guide-ai-development/references/archive.md)。
 
 先试一次草稿模式。
 

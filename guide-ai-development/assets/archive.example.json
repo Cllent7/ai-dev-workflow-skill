@@ -7,5 +7,6 @@
   "knowledgeDir": "",
   "indexFiles": [],
   "allowedProjects": [],
-  "requirePrivate": true
+  "requirePrivate": true,
+  "decisionsDir": ""
 }
