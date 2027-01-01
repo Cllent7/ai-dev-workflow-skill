@@ -1,0 +1,9 @@
+{
+  "archiveDir": null,
+  "projectTargetMiB": 3072,
+  "projectReviewMiB": 5120,
+  "workWarnMiB": 500,
+  "workLimitMiB": 1024,
+  "reviewDays": 14,
+  "videoRange": [3, 5]
+}
