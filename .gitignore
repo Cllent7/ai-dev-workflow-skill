@@ -10,3 +10,6 @@ policy.json
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Local project work only
+/.ai-work/

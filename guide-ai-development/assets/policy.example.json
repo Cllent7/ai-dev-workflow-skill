@@ -7,7 +7,7 @@
   "controlHead": "REPLACE_WITH_FULL_OFFICIAL_COMMIT",
   "baseline": "BL-006",
   "task": "T07-r2",
-  "root": "D:/replace/approved-worktree",
+  "root": "D:/replace/official/.ai-work/candidates/T07-r2",
   "branch": "feature/T07",
   "base": "REPLACE_WITH_FULL_COMMIT",
   "allow": [

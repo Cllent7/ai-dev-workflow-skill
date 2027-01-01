@@ -6,7 +6,7 @@ const real = fs.realpathSync.native;
 const oid = s => typeof s === 'string' && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(s);
 function git(root,...args) {
   return execFileSync('git',['-C',root,...args],{encoding:'utf8',maxBuffer:32*1024*1024,
-    env:{...process.env,GIT_OPTIONAL_LOCKS:'0',GIT_LITERAL_PATHSPECS:'1'}}).trimEnd();
+    env:{...process.env,GIT_OPTIONAL_LOCKS:'0',GIT_LITERAL_PATHSPECS:args[0]==='check-ignore'?'0':'1'}}).trimEnd();
 }
 function repo(root, branch) {
   assert(path.isAbsolute(root) && real(root) === real(git(root,'rev-parse','--show-toplevel')), 'wrong root');
@@ -25,6 +25,11 @@ function load(file) {
   const p = JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
   const rel = path.relative(real(p.root),real(file));
   assert(path.isAbsolute(rel) || rel.startsWith('..'+path.sep), 'policy inside candidate');
+  if (p.schema !== undefined) {
+    const {verify} = require('./workspace.cjs');
+    verify(p.controlRoot,'control',file);
+    verify(p.controlRoot,'candidates',p.root);
+  }
   return p;
 }
 function check(p,id) {
@@ -35,6 +40,8 @@ function check(p,id) {
   assert(real(p.root) !== real(p.controlRoot), 'use a separate authoritative checkout');
   assert(oid(p.controlHead) && oid(p.base),'full commits required');
   const official = (...args) => git(p.controlRoot,...args);
+  assert(!official('ls-files','--','.ai-work'),'tracked workspace files');
+  assert(official('check-ignore','--','.ai-work') === '.ai-work','workspace must be ignored');
   const candidate = (...args) => git(p.root,...args);
   const current = () => {
     assert(official('rev-parse','HEAD') === p.controlHead,'official revision moved');
