@@ -7,12 +7,23 @@ const check = (ok,msg)=>{if(!ok) throw new Error(msg)};
 const git = (...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024,env:{...process.env,GIT_OPTIONAL_LOCKS:'0'}});
 const list = (...args)=>git(...args).split('\0').filter(Boolean);
 function main(){
-  const [file,id] = process.argv.slice(2);
+  const [file,id,...options] = process.argv.slice(2);
+  const legacyMode=options.length===1 && options[0]==='--legacy';
+  const expected=options[0]==='--expect-head' && options[1];
+  check(!options.length || legacyMode || (options.length===2 && expected &&
+    /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(expected)), 'expected full candidate commit or --legacy');
   check(file && id,'usage: node check-scope.cjs policy.json TASK-r1');
   const p=load(file);
-  const legacy = p.schema === undefined && process.argv[4] === '--legacy';
+  const legacy = p.schema === undefined && legacyMode;
   if (legacy) console.error('LEGACY PATHS ONLY: no project identity, current task or authorization checks');
   const start = legacy ? null : checkContext(p,id);
+  function verifyDelivery(){
+    if (!expected) return;
+    check(start===expected && git('rev-parse','HEAD').trim()===expected,'different delivered commit');
+    check(!git('status','--porcelain','--untracked-files=all','--ignore-submodules=none'),
+      'uncommitted delivery changes');
+  }
+  verifyDelivery();
   check(id===p.task && id!=='REPLACE','task revision mismatch');
   const real=fs.realpathSync.native;
   check(path.isAbsolute(p.root) && real(p.root)===real(process.cwd()) && real(git('rev-parse','--show-toplevel').trim())===real(p.root),'wrong root');
@@ -31,6 +42,7 @@ function main(){
     console.log(denied?'BLOCK':'ALLOW',JSON.stringify(s));fail ||= denied;
   }
   if (!legacy) check(checkContext(p,id)===start,'candidate changed during check');
+  verifyDelivery();
   console.log(fail?'BLOCK':'SCOPE ONLY PASS',id,git('rev-parse','HEAD').trim(),names.size);
   if(fail)process.exitCode=1;
 }

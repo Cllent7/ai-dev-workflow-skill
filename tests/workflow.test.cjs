@@ -31,9 +31,9 @@ function setup(t,id=a) {
   git(temp,'clone','--no-local',controlRoot,root);git(root,'switch','-c','candidate');
   const p={schema:1,projectId:id,controlRoot,controlBranch:'main',controlHead:base,root,branch:'candidate',
     base,status:'STATUS.md',task:'T07-r1',baseline:'BL-006',allow:['ui'],lock:['locked','STATUS.md']};
-  function run(expected=0,rx,task=p.task,cwd=root) {
+  function run(expected=0,rx,task=p.task,cwd=root,...args) {
     fs.writeFileSync(file,JSON.stringify(p));
-    const r=spawnSync(process.execPath,[join(scripts,'check-scope.cjs'),file,task],{cwd,encoding:'utf8'});
+    const r=spawnSync(process.execPath,[join(scripts,'check-scope.cjs'),file,task,...args],{cwd,encoding:'utf8'});
     assert.equal(r.status,expected,r.stdout+r.stderr);
     if (rx) assert.match(r.stderr+r.stdout,rx);
   }
@@ -177,4 +177,29 @@ test('19 already tracked workspace data blocks integration',t=>{
   write(x.controlRoot,'.ai-work/leak','test');
   git(x.controlRoot,'add','-f','.ai-work/leak');
   x.run(2,/tracked workspace files/);
+});
+test('20 receive the exact candidate once, reject drift and a late delivery',t=>{
+  const x=setup(t);
+  const receive=(oid,status=0,reason)=>x.run(status,reason,x.p.task,x.root,'--expect-head',oid);
+  write(x.root,'ui','units=kg layout=compact');
+  git(x.root,'commit','-am','layout');
+  const delivered=git(x.root,'rev-parse','HEAD');
+  receive(delivered);
+  receive(delivered);
+  assert.equal(git(x.controlRoot,'rev-parse','HEAD'),x.p.base);
+  receive(delivered.slice(0,8),2,/full candidate/);
+  write(x.root,'ui','units=lb');
+  receive(delivered,2,/uncommitted delivery/);
+  git(x.root,'add','ui');
+  receive(delivered,2,/uncommitted delivery/);
+  git(x.root,'commit','-m','changed after test');
+  receive(delivered,2,/different delivered commit/);
+  const changed=git(x.root,'rev-parse','HEAD');
+  write(x.root,'extra','unreported');
+  receive(changed,2,/uncommitted delivery/);
+  git(x.root,'add','extra');git(x.root,'commit','-m','outside scope');
+  const latest=git(x.root,'rev-parse','HEAD');
+  receive(latest,1,/BLOCK/);
+  x.p.controlHead=x.advance('T07-r2');
+  receive(latest,2,/obsolete/);
 });
