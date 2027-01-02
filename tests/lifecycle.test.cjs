@@ -78,3 +78,42 @@ test('archive and full scan refuse junctions without touching the destination',t
   config({});assert.throws(()=>report(root,['--project']),/unsafe/);
   assert.deepEqual(fs.readdirSync(join(root,'safe')),['keep']);
 });
+const {daily,version,newer}=require(join(skill,'scripts/check-update.cjs'));
+const heading=v=>'# AI 协作开发 · V'+v;
+test('update check compares three numeric components, ignores beta and unrelated text',()=>{
+  assert.equal(newer('2.10.0','2.9.9'),true);
+  assert.equal(newer('2.0','2.0.0'),false);
+  assert.equal(newer('2.0.2','2.0.10'),false);
+  assert.throws(()=>version(heading('2.1.0-beta.1')));
+  assert.throws(()=>version('other V9.9.9'));
+  assert.equal(version(heading('2.0.1')),'2.0.1');
+});
+test('parallel windows share a local day and notify once per newer version',async t=>{
+  const {root}=fixture(t), cache=join(root,'cache','guide-ai-development');
+  let calls=0;
+  const check=(day,v)=>daily(cache,'2.0',async()=>{calls++;return heading(v);},new Date(2027,0,day));
+  const messages=await Promise.all([check(1,'2.0.1'),check(1,'2.0.1')]);
+  assert.equal(calls,1);assert.equal(messages.filter(Boolean).length,1);
+  assert.equal(await check(1,'2.0.2'),undefined);
+  assert.equal(await check(2,'2.0.1'),undefined);
+  assert.match(await check(3,'2.0.2'),/2\.0\.2/);
+  assert.equal(calls,3);
+  assert.deepEqual(fs.readdirSync(cache),['version.json']);
+});
+test('offline results stay unknown, skip same-day retries and recover the next day',async t=>{
+  const {root}=fixture(t), cache=join(root,'cache');
+  let calls=0;
+  const check=day=>daily(cache,'2.0.1',async()=>{if(++calls===1)throw Error('offline');return heading('2.1.0');},new Date(2027,0,day));
+  await check(1);await check(1);
+  assert.equal(JSON.parse(fs.readFileSync(join(cache,'version.json'))).remote,null);
+  assert.equal(calls,1);assert.match(await check(2),/2\.1\.0/);
+});
+test('disabled CLI creates no cache and cache junction does not write outside',async t=>{
+  const {root}=fixture(t);
+  const r=spawnSync(process.execPath,[join(skill,'scripts/check-update.cjs')],{cwd:root,env:{...process.env,CODEX_HOME:root,GUIDE_AI_UPDATE_CHECK:'0'}});
+  assert.equal(r.status,0);assert.deepEqual(fs.readdirSync(root),[]);
+  fs.mkdirSync(join(root,'outside'));
+  fs.symlinkSync(join(root,'outside'),join(root,'cache'),process.platform==='win32'?'junction':'dir');
+  await assert.rejects(daily(join(root,'cache','guide-ai-development'),'2.0',async()=>heading('3.0')),/redirected/);
+  assert.deepEqual(fs.readdirSync(join(root,'outside')),[]);
+});
